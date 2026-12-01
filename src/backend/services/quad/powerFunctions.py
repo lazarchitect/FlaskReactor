@@ -61,6 +61,13 @@ def dredge(ctxt: PowerContext):
 			else:
 				affectedTile['elevation'] = 1
 
+def refurb(ctxt: PowerContext):
+	row, col, size, rcrFn, boardstate = ctxt.row, ctxt.col, ctxt.size, ctxt.rcrFn, ctxt.boardstate
+
+	for affectedRow, affectedCol in rcrFn(row, col, size):
+		affectedTile = boardstate[affectedRow][affectedCol]
+		affectedTile['mods'] = []
+
 def destroy(ctxt: PowerContext):
 	row, col, size, rcrFn, boardstate, activeColor = ctxt.row, ctxt.col, ctxt.size, ctxt.rcrFn, ctxt.boardstate, ctxt.activeColor
 
