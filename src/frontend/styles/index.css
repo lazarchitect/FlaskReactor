@@ -395,8 +395,8 @@ main.chess {
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
-    height: 99%;
-    width: 99%;
+    height: 100%;
+    width: 100%;
     border: 1px rgb(0 0 0 / 0.44) solid;
 }
 
@@ -408,6 +408,15 @@ main.chess {
     background-repeat: no-repeat;
     height: 99%;
     width: 99%;
+}
+
+.quadTileHotspot {
+    position: absolute;
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100%;
+    width: 100%;
 }
 
 .quadTileBlock {
