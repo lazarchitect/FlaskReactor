@@ -68,6 +68,11 @@ def refurb(ctxt: PowerContext):
 		affectedTile = boardstate[affectedRow][affectedCol]
 		affectedTile['mods'] = []
 
+def hotspot(ctxt: PowerContext):
+	row, col, boardstate, activeColor = ctxt.row, ctxt.col, ctxt.boardstate, ctxt.activeColor
+	# TODO if mods does not already contain Hotspot_+activeColor
+	boardstate[row][col]['mods'].append("Hotspot_" + activeColor)
+
 def destroy(ctxt: PowerContext):
 	row, col, size, rcrFn, boardstate, activeColor = ctxt.row, ctxt.col, ctxt.size, ctxt.rcrFn, ctxt.boardstate, ctxt.activeColor
 

@@ -7,7 +7,7 @@ POWER_FUNCTIONS = {
 	### Elevation
 	"Raise Tile": raiseTile, "Lower Tile": lowerTile, "Moat": moat, "Plateau": plateau, "Wall": wall, "Trench": trench, "Invert": invert, "Dredge": dredge,
 	# Tile Mods
-	# "Orb Spy": orbSpy, "Bankrupt": bankrupt, "Power Plant": powerPlant, "Hotspot": hotspot, "Refurb": refurb, "Bunker": bunker,
+	"Refurb": refurb, "Bankrupt": bankrupt, "Hotspot": hotspot, # "Orb Spy": orbSpy, "Power Plant": powerPlant, "Bunker": bunker,
 	# Offensive
 	"Destroy": destroy, "Kamikaze": kamikaze, "Acidic": acidic, "Pilfer": pilfer,  # "Inhibit": inhibit, "Parasite": parasite, "Spyware": spyware, "Tripwire": tripwire,
 	### Power Utilities
@@ -18,7 +18,7 @@ POWER_FUNCTIONS = {
 	### Other Torus Mods
 	# "Jump Proof": jumpProof, "Grow Quadradius": growQuadradius, "Scavenger": scavenger, "Network Bridge": networkBridge, "Invisible": invisible,
 	### RNG effects
-	"Relocate": relocate, "Orbic Rehash": orbicRehash, "Scramble": scramble, "Snake Tunneling": snakeTunneling, # "Bombs": bombs, "Smart Bombs": smartBombs
+	"Relocate": relocate, "Orbic Rehash": orbicRehash, "Scramble": scramble, "Snake Tunneling": snakeTunneling, # --> GO HERE NEXT "Bombs": bombs, "Smart Bombs": smartBombs
 	#### Team Building
 	"Multiply": multiply, "Recruit": recruit, "Swap": swap
 }
