@@ -30,7 +30,7 @@ export function QuadTile ({ tileData }) {
     return <div id={tileId} className="quadTile" ref={dropRef} style={tileStyle}>
 
         <div className="quadTileBlock"/>
-        <div className="quadTileSurface" style={{backgroundColor: surfaceColor}}/>
+        <div className="quadTileTop quadTileSurface" style={{backgroundColor: surfaceColor}}/>
         { hasMods && <ModContainer mods={mods} /> }
 
         { hasOrb && <Orb /> }

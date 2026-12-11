@@ -389,34 +389,29 @@ main.chess {
     position: relative;
 }
 
-.quadTileSurface {
+.quadTileTop {
     position: absolute;
-    background-image: url('../images/quadradius/tile_1.svg'); /* path is relative to this CSS file */
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
     height: 100%;
     width: 100%;
+}
+
+.quadTileSurface {
+    background-image: url('../images/quadradius/tile_1.svg'); /* path is relative to this CSS file */
     border: 1px rgb(0 0 0 / 0.44) solid;
 }
 
 .quadTileDissolved {
-    position: absolute;
     background-image: url('../images/quadradius/tile_dissolved.svg'); /* path is relative to this CSS file */
-    background-size: 100% 100%;
-    background-position: center;
-    background-repeat: no-repeat;
-    height: 99%;
-    width: 99%;
-}
+ }
 
-.quadTileHotspot {
-    position: absolute;
-    background-size: 100% 100%;
-    background-position: center;
-    background-repeat: no-repeat;
-    height: 100%;
-    width: 100%;
+.quadTileBankruptRod {
+    x: 5px;
+    width: 90px;
+    height: 4px;
+    rx: 5px;
 }
 
 .quadTileBlock {
