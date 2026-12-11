@@ -421,8 +421,6 @@ main.chess {
 
 .orbSVG {
     position: absolute;
-    --stop1: white;
-    --stop2: black;
 }
 
 .orbSVGCore {
