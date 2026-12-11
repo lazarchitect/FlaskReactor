@@ -10,6 +10,8 @@ import {isYourTurn} from "./quadSocket";
 
 export function Torus ({ tileData }) {
 
+    // TODO a huge amount of this code will crash if the user is a spectator
+
     const {legendState} = useContext(QuadContext);
 
     const [showPowerModal, setShowPowerModal] = useState(false);
