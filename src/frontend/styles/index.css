@@ -93,13 +93,9 @@ header {
 
 
 #headerUserText {
-    padding-inline: 5%;
-    font-size: large;
-}
-
-#logout {
-    padding: 20%;
-    display: inline;
+    display: flex;
+    gap: 10px;
+    padding-left: 20px;
 }
 
 main {

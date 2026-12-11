@@ -38,7 +38,7 @@ export function SiteHeader () {
 				{isLoggedIn?
 					<span id="headerUserText">
 						{formatMax20(username)}
-						<form id="logout" action="/logout" method="POST">
+						<form action="/logout" method="POST">
 							<input type="submit" value="Log Out"/>
 						</form>
 					</span>
