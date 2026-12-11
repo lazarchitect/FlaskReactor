@@ -70,17 +70,20 @@ def refurb(ctxt: PowerContext):
 
 def bankrupt(ctxt: PowerContext):
 	row, col, size, rcrFn, boardstate, activeColor = ctxt.row, ctxt.col, ctxt.size, ctxt.rcrFn, ctxt.boardstate, ctxt.activeColor
+	# Bulk of the bankrupt logic occurs upon tile move, we just set the mod here
 	# TODO this is untested and not supported on UI yet
+	qualifiedName = "Bankrupt_" + activeColor
 	for affectedRow, affectedCol in rcrFn(row, col, size):
 		affectedTile = boardstate[affectedRow][affectedCol]
-		if 'torus' not in affectedTile: # TODO and also mods does not already contain Bankrupt_
-			affectedTile['mods'].append("Bankrupt_" + activeColor)
-			# Bulk of the bankrupt logic occurs upon tile move, we just set the mod here
+		if 'torus' not in affectedTile and qualifiedName not in affectedTile['mods']:
+			affectedTile['mods'].append(qualifiedName)
 
 def hotspot(ctxt: PowerContext):
 	row, col, boardstate, activeColor = ctxt.row, ctxt.col, ctxt.boardstate, ctxt.activeColor
-	# TODO if mods does not already contain Hotspot_+activeColor
-	boardstate[row][col]['mods'].append("Hotspot_" + activeColor)
+	qualifiedName = "Hotspot_" + activeColor
+	tileMods = boardstate[row][col]['mods']
+	if qualifiedName not in tileMods:
+		tileMods.append(qualifiedName)
 
 def destroy(ctxt: PowerContext):
 	row, col, size, rcrFn, boardstate, activeColor = ctxt.row, ctxt.col, ctxt.size, ctxt.rcrFn, ctxt.boardstate, ctxt.activeColor
