@@ -1,3 +1,4 @@
+from re import compile as regExp
 from random import randint
 
 def determineRcrFunction(rcr):
@@ -82,3 +83,11 @@ def combinePowers(powerList1, powerList2) -> dict[str, int]:
 		powerName: powerList1.get(powerName, 0) + powerList2.get(powerName, 0)
 		for powerName in powerList1.keys() | powerList2.keys()
 	}
+
+def tileHasMod(tile, targetMod):
+	""" Checks powers list to see if color-qualified mods of ANY color are present, e.g. 'Hotspot_red'.
+		targetMod will typically be supplied with the modTitle plus an underscore."""
+	return any([
+		regExp(targetMod+"[a-z]+").search(mod)
+		for mod in tile['mods']
+ 	])
