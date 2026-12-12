@@ -112,9 +112,22 @@ class QuadHandler(WebSocketHandler):
 
 		playerPowers = {game.player1: game.player1_powers,game.player2: game.player2_powers}.get(fields['username'])
 
+		# if target tile has an Orb, consume it
+		if 'orb' in targetTile:
+			del targetTile['orb']
+			# Create a new power randomly, assign it to the Torus's list of powers.
+			# Power specifics cannot be stored in the boardstate, should be sent to each player separately
+			power = Power.random()
+			torusName = sourceTile['torus']['name']
+			playerPowers[torusName] = playerPowers.get(torusName, {})
+			torusPowers = playerPowers[torusName]
+			torusPowers[power.key] = torusPowers.get(power.key, 0) + 1
+			sourceTile['torus']['hasPowers'] = True
+
+		# Bankrupt logic occurs AFTER Orb logic, ensuring the torus is fully bankrupted
 		opponentColor = game.player1_color if fields['username'] == game.player2 else game.player2_color
 		if 'Bankrupt_'+opponentColor in targetTile['mods']:
-			playerPowers.pop(sourceTile['torus']['name'])
+			playerPowers.pop(sourceTile['torus']['name'], None) # default avoids KeyError on non-powered tori
 			sourceTile['torus']['hasPowers'] = False
 
 		if 'torus' in targetTile:
@@ -140,19 +153,6 @@ class QuadHandler(WebSocketHandler):
 			orbSpawnLocations = [findEmptyLocation(game.boardstate) for _ in range(randint(1, maxOrbs))]
 			for orbSpawn in orbSpawnLocations:
 				game.boardstate[orbSpawn[1]][orbSpawn[0]]["orb"] = True
-
-		# if target tile has an Orb, consume it
-		if 'orb' in targetTile:
-			del targetTile['orb']
-
-			# Create a new power randomly, assign it to the Torus's list of powers.
-			# Power specifics cannot be stored in the boardstate, should be sent to each player separately
-			power = Power.random()
-			torusName = targetTile['torus']['name']
-			playerPowers[torusName] = playerPowers.get(torusName, {})
-			torusPowers = playerPowers[torusName]
-			torusPowers[power.key] = torusPowers.get(power.key, 0) + 1
-			targetTile['torus']['hasPowers'] = True
 
 		# players should receive power updates after orb captures or Torus captures.
 		self.write_message(json.dumps({
