@@ -113,6 +113,11 @@ class QuadHandler(WebSocketHandler):
 
 		playerPowers = {game.player1: game.player1_powers,game.player2: game.player2_powers}.get(fields['username'])
 
+		opponentColor = game.player1_color if fields['username'] == game.player2 else game.player2_color
+		if 'Bankrupt_'+opponentColor in targetTile['mods']:
+			playerPowers.pop(sourceTile['torus']['name'])
+			sourceTile['torus']['hasPowers'] = False
+
 		if 'torus' in targetTile:
 			# scrub the record of that torus from the opponent's powers
 			opponentName = game.player1 if fields['username'] == game.player2 else game.player2
