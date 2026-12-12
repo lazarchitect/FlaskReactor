@@ -38,7 +38,8 @@ def determineMaxOrbs(turn_number, boardstate):
 
 def validMove(sourceCoords, targetCoords):
 	""" Server side move validation, in case of tricksters.
-	Manhattan distance, elevation +1 or less, target tile is empty or has enemy, and is not acid-melted.
+	Manhattan distance, elevation +1 or less, target tile is empty or has enemy, is not acid-melted, etc.
+	See the same logic on front end side.
 	Also, TODO we need to check that the user sending this move is actually the owner of the sourceTile torus!"""
 	return True
 
@@ -94,8 +95,6 @@ class QuadHandler(WebSocketHandler):
 
 		# performance issue to do a DB read every single move? maybe just have them send what we need?
 		game = self.pgdb.getQuadradiusGame(gameId)
-
-		# for posterity: there are multiple types of updates. Moves, power activations on tori, power effect outcomes.
 
 		# HANDLING MOVE LOGIC: modify game.boardstate based on src and dest. Destroy torus at target when appropriate.
 
