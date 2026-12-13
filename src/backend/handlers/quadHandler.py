@@ -261,6 +261,7 @@ class QuadHandler(WebSocketHandler):
 			"newBoardstate": game.boardstate,
 			"power": fields['power'],
 			"results": result
+			# TODO newLegendState details, like updated torus counts when powers destroy tori
 			# TODO for 2x: need to send its action and count here but not the power names, so others can see it happened. We should send the coords of affected tile so front end can handle each player specifically
 		}
 

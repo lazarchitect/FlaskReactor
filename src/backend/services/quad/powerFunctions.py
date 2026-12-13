@@ -94,6 +94,8 @@ def destroy(ctxt: PowerContext):
 		if 'torus' in affectedTile:
 			torus = affectedTile['torus']
 			if torus['color'] != activeColor:
+				# TODO any time a Torus is killed, its powers should be removed from list of player powers (Destroy, Acidic, Bombs, Smart Bombs, Kamikaze as well)
+				# removeTorusPowersFromList(torus['name'], player1Powers, player2Powers)
 				del affectedTile['torus']
 
 def kamikaze(ctxt: PowerContext):
