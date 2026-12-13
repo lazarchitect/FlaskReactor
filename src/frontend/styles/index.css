@@ -399,8 +399,8 @@ main.chess {
     border: 1px rgb(0 0 0 / 0.44) solid;
 }
 
-.quadTileDissolved {
-    background-image: url('../images/quadradius/tile_dissolved.svg'); /* path is relative to this CSS file */
+.quadTileRuined {
+    background-image: url('../images/quadradius/tile_ruined.svg'); /* path is relative to this CSS file */
  }
 
 .quadTileBankruptRod {

@@ -112,7 +112,7 @@ def acidic(ctxt: PowerContext):
 			torus = affectedTile['torus']
 			if torus['color'] != activeColor:
 				del affectedTile['torus']
-				affectedTile['mods'] = ['Dissolved']
+				affectedTile['mods'] = ['Ruined']
 
 def pilfer(ctxt: PowerContext):
 	row, col, size, rcrFn, boardstate, activeColor = ctxt.row, ctxt.col, ctxt.size, ctxt.rcrFn, ctxt.boardstate, ctxt.activeColor
