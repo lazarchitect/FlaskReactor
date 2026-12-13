@@ -1,5 +1,6 @@
 import random
 
+from backend.services.quad.quadConstants import TOTAL_ROWS, TOTAL_COLS
 from backend.services.quad.quadUtils import *
 from backend.services.quad.PowerContext import PowerContext
 from backend.services.quad.quadUtils import combinePowers
@@ -256,6 +257,48 @@ def snakeTunneling(ctxt: PowerContext):
 				break
 
 	return tunneledCoords
+
+def bombs(ctxt: PowerContext):
+	size, boardstate = ctxt.size, ctxt.boardstate
+	bombCount = 15 * size
+
+	bombedCoordsList = [(randint(0, TOTAL_ROWS-1), randint(0, TOTAL_COLS-1)) for _ in range(bombCount)]
+
+	for coords in bombedCoordsList:
+		randTile = boardstate[coords[0]][coords[1]]
+		if 'Ruined' in randTile['mods']:
+			pass
+		elif randTile['elevation'] != 1:
+			randTile['elevation'] -= 1
+		else:
+			randTile['mods'].append("Ruined")
+		randTile.pop('torus', None)
+		randTile.pop('orb', None)
+	return bombedCoordsList
+
+def smartBombs(ctxt: PowerContext):
+	size, boardstate, activeColor = ctxt.size, ctxt.boardstate, ctxt.activeColor
+	bombCount = 15 * size
+
+	bombedCoordsList = []
+
+	for i in range(bombCount):
+		coords = randint(0, 7), randint(0, 9)
+		randTile = boardstate[coords[0]][coords[1]]
+		while 'torus' in randTile and randTile['torus']['color'] == activeColor:
+			coords = randint(0, 7), randint(0, 9)
+			randTile = boardstate[coords[0]][coords[1]]
+		bombedCoordsList.append(coords)
+		if 'Ruined' in randTile['mods']:
+			pass
+		elif randTile['elevation'] != 1:
+			randTile['elevation'] -= 1
+		else:
+			randTile['mods'].append("Ruined")
+
+		randTile.pop('torus', None)
+		randTile.pop('orb', None)
+	return bombedCoordsList
 
 def recruit(ctxt: PowerContext):
 	row, col, size, rcrFn, boardstate, activeColor = ctxt.row, ctxt.col, ctxt.size, ctxt.rcrFn, ctxt.boardstate, ctxt.activeColor
