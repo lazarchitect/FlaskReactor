@@ -62,10 +62,10 @@ def populateTorusDetails(boardstate, player1_color, player2_color):
         for col in range (0, 10):
             torus = boardstate[row][col]['torus']
             torus['color'] = player1_color
-            torus['name'] = generate_name()
+            torus['name'] = generate_name() + str(random.randint(0, 9999))
 
     for row in range(6, 8):
         for col in range (0, 10):
             torus = boardstate[row][col]['torus']
             torus['color'] = player2_color
-            torus['name'] = generate_name()
+            torus['name'] = generate_name() + str(random.randint(0, 9999))
