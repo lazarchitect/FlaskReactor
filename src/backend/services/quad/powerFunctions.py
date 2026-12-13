@@ -239,7 +239,7 @@ def snakeTunneling(ctxt: PowerContext):
 	for tunnelStep in range(tunnelCount):
 		tile = boardstate[row][col]
 		tile['elevation'] = 5
-		if 'torus' in tile and tile['torus']['color'] == ctxt.activeColor:
+		if 'torus' in tile and tile['torus']['color'] != activeColor:
 			del tile['torus']
 		while True:
 			direction = random.choice(["up", "down", "left", "right"])
