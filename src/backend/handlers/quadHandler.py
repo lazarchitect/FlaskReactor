@@ -254,11 +254,13 @@ class QuadHandler(WebSocketHandler):
 		# NOTE FOR AFTER TESTING IS DONE - powers about to be invoked should be removed from that torus's list,
 		# and this change should be tracked in the DB. No special treatment for 2x
 
-		invokePower(power, coords, game)
+		result = invokePower(power, coords, game)
 
 		messageToSubscribers = {
 			"command": "invokePower",
 			"newBoardstate": game.boardstate,
+			"power": fields['power'],
+			"results": result
 			# TODO for 2x: need to send its action and count here but not the power names, so others can see it happened. We should send the coords of affected tile so front end can handle each player specifically
 		}
 

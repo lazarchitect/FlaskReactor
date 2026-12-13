@@ -233,10 +233,11 @@ def scramble(ctxt: PowerContext):
 			randomDest['torus'] = tori.pop()
 
 def snakeTunneling(ctxt: PowerContext):
-	row, col, boardstate = ctxt.row, ctxt.col, ctxt.boardstate
-	tunnelCount = ctxt.size * 10
-
+	row, col, size, boardstate, activeColor = ctxt.row, ctxt.col, ctxt.size, ctxt.boardstate, ctxt.activeColor
+	tunnelCount = size * 10
+	tunneledCoords = []
 	for tunnelStep in range(tunnelCount):
+		tunneledCoords.append((row, col))
 		tile = boardstate[row][col]
 		tile['elevation'] = 5
 		if 'torus' in tile and tile['torus']['color'] != activeColor:
@@ -253,6 +254,8 @@ def snakeTunneling(ctxt: PowerContext):
 				row, col = newRow, newCol
 				print(row, col)
 				break
+
+	return tunneledCoords
 
 def recruit(ctxt: PowerContext):
 	row, col, size, rcrFn, boardstate, activeColor = ctxt.row, ctxt.col, ctxt.size, ctxt.rcrFn, ctxt.boardstate, ctxt.activeColor

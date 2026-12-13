@@ -24,6 +24,8 @@ POWER_FUNCTIONS = {
 }
 
 def invokePower(power, coords, game):
+	""" Given a power, triggers the function for that power, modifying boardstate, power lists, etc.
+	Some powers have info to pass to UI, but most logic is performed on in-memory data structures. """
 
 	### FIXME DEBUG LINES, DO NOT MERGE TO MAIN
 	#power.name = "Kamikaze"#choice(["Raise Tile", "Lower Tile", "Moat", "Plateau", "Wall", "Trench"])
@@ -31,6 +33,7 @@ def invokePower(power, coords, game):
 	print(power.name, power.rcr)
 
 	# dispatch logic
-	powerLogic = POWER_FUNCTIONS[power.name]
+	powerFn = POWER_FUNCTIONS[power.name]
 	context = createPowerContext(power, coords, game)
-	powerLogic(context)
+	result = powerFn(context)
+	return result
