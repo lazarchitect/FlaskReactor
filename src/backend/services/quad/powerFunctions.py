@@ -222,18 +222,27 @@ def orbicRehash(ctxt: PowerContext):
 		del boardstate[oldRow][oldCol]['orb']
 
 def scramble(ctxt: PowerContext):
-	""" For all affected tiles, remove any tori from them and add the torus to a list.
-	    For each torus, place it in a random affected tile which has no torus or orb. (or acidic)"""
+	""" For all tiles in RCR area, remove any tori from them, tracking their data and locations.
+	Then, for each torus, place it in a random tile in the RCR area which has no torus, orb, or Ruined mod.
+	:returns: the tori's source and target locations, so the UI can show the animation."""
 	row, col, size, rcrFn, boardstate = ctxt.row, ctxt.col, ctxt.size, ctxt.rcrFn, ctxt.boardstate
+	affectedZoneCoords = rcrFn(row, col, size)
 
-	tilesInRange = [boardstate[affRow][affCol] for affRow, affCol in rcrFn(row, col, size)]
-	affectedTiles = [tile for tile in tilesInRange if 'orb' not in tile]
-	tori = [tile.pop('torus') for tile in affectedTiles if 'torus' in tile]
+	scrambleSourceCoords = [(row,col) for (row,col) in affectedZoneCoords if 'torus' in boardstate[row][col]]
+	scrambleTargetCoords = []
+
+	# remove existing tori
+	tori = [boardstate[row][col].pop('torus') for (row,col) in scrambleSourceCoords]
 
 	while tori: # not empty
-		randomDest = random.choice(affectedTiles)
-		if 'torus' not in randomDest and 'orb' not in randomDest:
-			randomDest['torus'] = tori.pop()
+		randomRow, randomCol = random.choice(affectedZoneCoords)
+		randomDestTile = boardstate[randomRow][randomCol]
+		if 'torus' not in randomDestTile and 'orb' not in randomDestTile and 'Ruined' not in randomDestTile['mods']:
+			torus = tori.pop()
+			randomDestTile['torus'] = torus
+			scrambleTargetCoords.append((torus, (randomRow,randomCol)))
+
+	return {"sources": scrambleSourceCoords, "targets": scrambleTargetCoords} # used for UI animation
 
 def snakeTunneling(ctxt: PowerContext):
 	row, col, size, boardstate, activeColor = ctxt.row, ctxt.col, ctxt.size, ctxt.boardstate, ctxt.activeColor
