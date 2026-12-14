@@ -49,10 +49,15 @@ export function quadSocketConnect(setBoardstate, setLegendState) {
             }
             if (data.command === "invokePower") {
                 setBoardstate(data.newBoardstate);
-
-                // TODO invocations impact more than just the boardstate
-                if (data.containsKey("2x")) {
-                    setLegendState();
+                console.log(data);
+                // invocations can impact more than just the boardstate
+                if (data.legendUpdate) {
+                    setLegendState((curr) => ({
+                    ...curr,
+                    playerPowers: data.newLegendState.playerPowers, // TODO untested
+                    player1_count: data.newLegendState.player1_count,
+                    player2_count: data.newLegendState.player2_count
+                }));
                 }
             }
 
