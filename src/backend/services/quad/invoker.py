@@ -3,6 +3,11 @@ from random import choice
 from backend.services.quad.PowerContext import createPowerContext
 from backend.services.quad.powerFunctions import *
 
+# Some TODO notes, to myself:
+# invisible - remove from boardstate when sending to front end? send owner of invis piece its location, then modify boardstate render to show a translucent image only to them? server will handle destroying it when an enemy lands on it.
+# grow Q - should be very easy. a Torus mod that causes any invocations the torus sends to have size += #growQ. Maybe the simplest torus mod, good place to start.
+# climb tile - another simple torus mod. if torus has climb tile, its valid move checks ignore height restrictions. (dropLogic.js).
+
 POWER_FUNCTIONS = {
 	### Elevation
 	"Raise Tile": raiseTile, "Lower Tile": lowerTile, "Moat": moat, "Plateau": plateau, "Wall": wall, "Trench": trench, "Invert": invert, "Dredge": dredge,
