@@ -92,6 +92,7 @@ class QuadHandler(WebSocketHandler):
 	def handleUpdate(self, fields):
 
 		gameId = fields['gameId']
+		username = fields['username']
 
 		# performance issue to do a DB read every single move? maybe just have them send what we need?
 		game = self.pgdb.getQuadradiusGame(gameId)
@@ -110,7 +111,7 @@ class QuadHandler(WebSocketHandler):
 		if not validMove(sourceCoords, targetCoords):
 			return
 
-		playerPowers = {game.player1: game.player1_powers,game.player2: game.player2_powers}.get(fields['username'])
+		playerPowers = {game.player1: game.player1_powers,game.player2: game.player2_powers}.get(username)
 
 		# if target tile has an Orb, consume it
 		if 'orb' in targetTile:
@@ -125,14 +126,14 @@ class QuadHandler(WebSocketHandler):
 			sourceTile['torus']['hasPowers'] = True
 
 		# Bankrupt logic occurs AFTER Orb logic, ensuring the torus is fully bankrupted
-		opponentColor = game.player1_color if fields['username'] == game.player2 else game.player2_color
+		opponentColor = game.player1_color if username == game.player2 else game.player2_color
 		if 'Bankrupt_'+opponentColor in targetTile['mods']:
 			playerPowers.pop(sourceTile['torus']['name'], None) # default avoids KeyError on non-powered tori
 			sourceTile['torus']['hasPowers'] = False
 
 		if 'torus' in targetTile:
 			# scrub the record of that torus from the opponent's powers
-			opponentName = game.player1 if fields['username'] == game.player2 else game.player2
+			opponentName = game.player1 if username == game.player2 else game.player2
 			opponentPowers = {game.player1: game.player1_powers,game.player2: game.player2_powers}.get(opponentName)
 			crushedTorusName = targetTile['torus']['name']
 			opponentPowers.pop(crushedTorusName, None)
