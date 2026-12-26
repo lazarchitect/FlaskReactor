@@ -496,6 +496,10 @@ main.chess {
     transition: fill 0s;
 }
 
+.torusSVGJumpProof {
+    fill: rgb(135 135 135 / 0.5);
+}
+
 .powerModal {
     position: absolute;
     height: 80px; /* matches the tile height */

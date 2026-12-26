@@ -57,7 +57,7 @@ export function Torus ({ tileData }) {
     }, [torusData.name]);
 
     return <div id={torusData.name} className='torus' style={torusStyles} onClick={handleClick} ref={draggable}>
-        <TorusSVG color={torusData.color} isRadiating={false} isGhost={false} hasPowers={torusData.hasPowers} />
+        <TorusSVG color={torusData.color} isRadiating={false} isGhost={false} hasPowers={torusData.hasPowers} mods={torusData.mods} />
         {showPowerModal && createPortal(
             <PowerModal tileData={tileData} powers={powers}/>, document.getElementsByClassName('quad playArea')[0]
         )}
@@ -66,6 +66,6 @@ export function Torus ({ tileData }) {
 
 export function TorusHoverGhost({torusData}) {
     return <div className='torus'>
-        <TorusSVG color={torusData.color} isRadiating={false} isGhost={true} hasPowers={torusData.hasPowers} />
+        <TorusSVG color={torusData.color} isRadiating={false} isGhost={true} hasPowers={torusData.hasPowers} mods={torusData.mods} />
     </div>;
 }
