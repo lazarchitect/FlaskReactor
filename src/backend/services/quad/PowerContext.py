@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from typing import Callable
 
-from backend.services.quad.quadUtils import determineRcrFunction
+from backend.services.quad.quadUtils import determineRcrFunction, getGrowQCount
 
 @dataclass
 class PowerContext:
@@ -21,9 +21,9 @@ class PowerContext:
 
 def createPowerContext(power, coords, game):
 
-	size = 1  # growQ will modify this
 	row, col = coords['row'], coords['col']
 	tile = game.boardstate[row][col]
+	size = 1 + getGrowQCount(tile['torus']['mods'])
 	activeColor = game.player1_color if game.active_player == game.player1 else game.player2_color
 	rcrFn = determineRcrFunction(power.rcr)
 

@@ -1,4 +1,3 @@
-from re import search
 from random import randint
 
 def determineRcrFunction(rcr):
@@ -88,12 +87,15 @@ def addModIfNotPresent(modName, torusMods):
 	if modName not in torusMods:
 		torusMods.append(modName)
 
-def getMod(modName, torusMods):
-	pattern = rf"{modName}.*"
+def getMod(modName, torusMods) -> str|None:
 	for mod in torusMods:
-		if search(pattern, mod) is not None:
+		if mod.split("_")[0] == modName:
 			return mod
 	return None
+
+def getGrowQCount(torusMods):
+	growQuadMod = getMod("Grow Quadradius", torusMods)
+	return 0 if growQuadMod is None else int(growQuadMod.split("_")[1])
 
 def addOrIncrementMod(modName, torusMods):
 	mod: None|str = getMod(modName, torusMods)
