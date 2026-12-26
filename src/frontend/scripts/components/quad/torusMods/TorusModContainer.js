@@ -1,0 +1,13 @@
+import React from "react";
+import GrowQuadSVG from "./GrowQuadSVG";
+
+export function TorusModContainer({mods}) {
+
+    return mods.map(mod => {
+        let [modTitle, count] = mod.split("_");
+        switch (modTitle) {
+            case "Jump Proof": return <circle key={mod} className='torusSVGBody torusSVGJumpProof' />
+            case "Grow Quadradius": return <GrowQuadSVG key={mod} count={count} />
+        }
+    });
+}
