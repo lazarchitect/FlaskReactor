@@ -35,7 +35,7 @@ export function isValidMove(sourceTileData, targetTileData) {
     let isBlockedByAlly = ("torus" in targetTileData && targetTileData.torus.color === sourceTileData.torus.color); // Also you don't have Scavenger+
     let isTargetRuined = "torus" in targetTileData && targetTileData.mods.includes("Ruined"); // Acidic, Bombs/Smart Bombs
     let targetTorusIsJumpProof = "torus" in targetTileData && targetTorusMods.includes("Jump Proof");
-    // other checks will consider if a bunker is present or if the moving torus has Climb Tile, Scavenger, F2S, etc
+    // other checks will consider if a bunker is present or if the moving torus has Climb Tile, Move Diagonal, F2S, etc
 
     if (targetIsAllyHotspot && !isBlockedByAlly) return true;
 
