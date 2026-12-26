@@ -11,7 +11,7 @@ export function BankruptSVG({color}) {
         <rect key={index} className="quadTileBankruptRod" y={6 + (index * 12)}/>
     );
     return (
-        <svg mod="bankrupt" className="quadTileTop" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'
+        <svg className="quadTileTop bankrupt" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'
                 fill={colorMap[color] || color} transform={isPlayer2 ? "rotate(90)": ""}>
             {bars}
         </svg>

@@ -16,7 +16,7 @@ const pathSteps = " M 1 50 \
 export function HotspotSVG({color}) {
     let isPlayer2 = color === payload.game.player2_color;
     return (
-        <svg mod="hotspot" className="quadTileTop" xmlns='http://www.w3.org/2000/svg'
+        <svg className="quadTileTop hotspot" xmlns='http://www.w3.org/2000/svg'
              viewBox='0 0 100 100' fill={colorMap[color] || color}>
             <path d={pathSteps} transform={isPlayer2 ? "scale(1,-1) translate(0,-101)" : ""}/>
         </svg>
