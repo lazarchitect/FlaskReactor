@@ -1,4 +1,4 @@
-from re import compile as regExp
+from re import search
 from random import randint
 
 def determineRcrFunction(rcr):
@@ -87,3 +87,20 @@ def combinePowers(powerList1, powerList2) -> dict[str, int]:
 def addModIfNotPresent(modName, torusMods):
 	if modName not in torusMods:
 		torusMods.append(modName)
+
+def getMod(modName, torusMods):
+	pattern = rf"{modName}.*"
+	for mod in torusMods:
+		if search(pattern, mod) is not None:
+			return mod
+	return None
+
+def addOrIncrementMod(modName, torusMods):
+	mod: None|str = getMod(modName, torusMods)
+	if mod is None:
+		torusMods.append(modName + "_1")
+	else:
+		modTitle, currentCount = mod.split("_")
+		newCount = int(currentCount) + 1
+		torusMods.remove(mod)
+		torusMods.append(modTitle + "_" + str(newCount))
