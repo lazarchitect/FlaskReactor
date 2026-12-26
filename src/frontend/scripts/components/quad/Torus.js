@@ -10,8 +10,6 @@ import {isYourTurn} from "./quadSocket";
 
 export function Torus ({ tileData }) {
 
-    // TODO a huge amount of this code will crash if the user is a spectator
-
     const {legendState} = useContext(QuadContext);
 
     const [showPowerModal, setShowPowerModal] = useState(false);
@@ -38,7 +36,7 @@ export function Torus ({ tileData }) {
 
     const draggable = (isYourTurn() && torusData.color === payload.userColor) ? dragRef : null;
 
-    const powers = legendState.playerPowers[torusData.name];
+    const powers = legendState.playerPowers?.[torusData.name]; // playerPowers is null for spectators
     const torusStyles = { cursor: "grab", opacity: opacity };
     const handleClick = () => {
         setShowPowerModal((prev) => !prev);
