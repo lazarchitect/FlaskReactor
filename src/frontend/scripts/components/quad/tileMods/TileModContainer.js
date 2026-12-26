@@ -2,7 +2,7 @@ import React from "react";
 import {HotspotSVG} from "./HotspotSVG";
 import {BankruptSVG} from "./BankruptSVG";
 
-export function ModContainer({mods}) {
+export function TileModContainer({mods}) {
 
     return mods.map(mod => {
         let [modTitle, color] = mod.split("_");
