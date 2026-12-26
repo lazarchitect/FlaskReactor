@@ -72,8 +72,10 @@ export function TorusSVG ({ color, isRadiating, isGhost, hasPowers, mods }) {
 
             <circle className='torusSVGBody' fill={bodyFill}/>
 
-            {/* add mod SVGs here. Cane extract to separate file if list gets too big*/}
+            {/* TODO extract to "modContainer" structure like tiles have.*/}
             {mods.includes("Jump Proof") && <circle className='torusSVGBody torusSVGJumpProof' />}
+            {mods.includes("Grow Quadradius") && <circle className='torusSVGBody torusSVGGrowQuadradius' />}
+            {/*TODO NEED TO USE REGEX FOR FINDING GROW Q*/}
 
             {/*<line x1="50" y1="5" x2="50" y2="88" stroke="black" strokeWidth="4" />*/}
             {/*<line x1="5" y1="47" x2="88" y2="47" stroke="black" strokeWidth="4" />*/}
