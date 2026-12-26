@@ -210,7 +210,7 @@ def growQuadradius(ctxt: PowerContext):
 	row, col, boardstate, activeColor = ctxt.row, ctxt.col, ctxt.boardstate, ctxt.activeColor
 	activePlayerPowers, _ = determinePlayerPowers(ctxt)
 	torus = boardstate[row][col]['torus']
-	addOrIncrementMod("Grow Quadradius", torus['mods'])
+	addOrIncrementTorusMod("Grow Quadradius", torus['mods'])
 
 def relocate(ctxt: PowerContext):
 	"""Moves the powered torus to a random empty spot on the board."""
