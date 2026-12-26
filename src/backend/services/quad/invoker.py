@@ -21,7 +21,7 @@ POWER_FUNCTIONS = {
 	# "Move Again": moveAgain, "Recursive": recursive, "Flat To Sphere": flatToSphere, "Centerpult": centerpult,
 	# "Climb Tile": climbTile, "Switcheroo": switcheroo, "Move Diagonal": moveDiagonal
 	### Other Torus Mods
-	# "Jump Proof": jumpProof, "Grow Quadradius": growQuadradius, "Scavenger": scavenger, "Network Bridge": networkBridge, "Invisible": invisible,
+	"Jump Proof": jumpProof, #"Grow Quadradius": growQuadradius, "Scavenger": scavenger, "Network Bridge": networkBridge, "Invisible": invisible,
 	### RNG effects
 	"Relocate": relocate, "Orbic Rehash": orbicRehash, "Scramble": scramble, "Snake Tunneling": snakeTunneling, "Bombs": bombs, "Smart Bombs": smartBombs,
 	#### Team Building
@@ -33,7 +33,7 @@ def invokePower(power, coords, game):
 	Some powers have info to pass to UI, but most logic is performed on in-memory data structures. """
 
 	### FIXME DEBUG LINES, DO NOT MERGE TO MAIN
-	#power.name = "Kamikaze"#choice(["Raise Tile", "Lower Tile", "Moat", "Plateau", "Wall", "Trench"])
+	#power.name = "Jump Proof"#choice(["Raise Tile", "Lower Tile", "Moat", "Plateau", "Wall", "Trench"])
 	#power.rcr = "Row" #choice(["Row", "Column", "Radial"])
 	print(power.name, power.rcr)
 

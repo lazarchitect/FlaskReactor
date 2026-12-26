@@ -83,3 +83,7 @@ def combinePowers(powerList1, powerList2) -> dict[str, int]:
 		powerName: powerList1.get(powerName, 0) + powerList2.get(powerName, 0)
 		for powerName in powerList1.keys() | powerList2.keys()
 	}
+
+def addModIfNotPresent(modName, torusMods):
+	if modName not in torusMods:
+		torusMods.append(modName)
