@@ -210,6 +210,12 @@ def beneficiary(ctxt: PowerContext):
 					del activePlayerPowers[affectedTorusName]
 					affectedTorus['hasPowers'] = False
 
+def moveDiagonal(ctxt: PowerContext):
+	row, col, boardstate, activeColor = ctxt.row, ctxt.col, ctxt.boardstate, ctxt.activeColor
+	activePlayerPowers, _ = determinePlayerPowers(ctxt)
+	torus = boardstate[row][col]['torus']
+	addModIfNotPresent("Move Diagonal", torus['mods'])
+
 def jumpProof(ctxt: PowerContext):
 	row, col, boardstate, activeColor = ctxt.row, ctxt.col, ctxt.boardstate, ctxt.activeColor
 	activePlayerPowers, _ = determinePlayerPowers(ctxt)
