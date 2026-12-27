@@ -462,13 +462,17 @@ main.chess {
     border-radius: 50%;
 }
 
+/* Applied to elements that care about occupying a torus, like mods or the base color */
 .torusSVGBody {
-    filter: drop-shadow(3px 5px 2px rgba(0, 0, 0, 0.4));
-    cx: 47%;
-    cy: 47%;
-    r: 41.5%;
-    stroke: black;
+    cx: 48%;
+    cy: 48%;
+    r: 41%;
+}
+
+.torusSVGBodyBase {
     transition: fill 1s cubic-bezier(0.24, 0, 0.85, 0.1);
+    filter: drop-shadow(3px 5px 2px rgba(0, 0, 0, 0.4));
+    stroke: #1e1e49;
 }
 
 .torusSVGCore {

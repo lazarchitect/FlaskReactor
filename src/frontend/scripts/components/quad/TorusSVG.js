@@ -71,7 +71,7 @@ export function TorusSVG ({ color, isRadiating, isGhost, hasPowers, mods }) {
                 <TorusCoreRadialGradient id="torusCoreGradient2Radial" color={payload.game.player2_color} />
             </defs>
 
-            <circle className='torusSVGBody' fill={bodyFill}/>
+            <circle className='torusSVGBody torusSVGBodyBase' fill={bodyFill}/>
 
             {mods.length > 0 && <TorusModContainer mods={mods}/>}
 
