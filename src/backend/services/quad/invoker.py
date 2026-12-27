@@ -14,7 +14,7 @@ POWER_FUNCTIONS = {
 	# Tile Mods
 	"Refurb": refurb, "Bankrupt": bankrupt, "Hotspot": hotspot, # "Orb Spy": orbSpy, "Power Plant": powerPlant, "Bunker": bunker,
 	# Offensive
-	"Destroy": destroy, "Kamikaze": kamikaze, "Acidic": acidic, "Pilfer": pilfer,  # "Inhibit": inhibit, "Parasite": parasite, "Spyware": spyware, "Tripwire": tripwire,
+	"Destroy": destroy, "Kamikaze": kamikaze, "Acidic": acidic, "Pilfer": pilfer, "Inhibit": inhibit, #"Parasite": parasite, "Spyware": spyware, "Tripwire": tripwire,
 	### Power Utilities
 	"2x": twoX, "Learn": learn, "Teach": teach, "Beneficiary": beneficiary,
 	### Mobility Torus Mods

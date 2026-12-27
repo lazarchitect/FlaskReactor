@@ -138,6 +138,16 @@ def pilfer(ctxt: PowerContext):
 				del inactivePlayerPowers[enemyTorusName]
 				enemyTorus['hasPowers'] = False
 
+def inhibit(ctxt: PowerContext):
+	row, col, size, rcrFn, boardstate, activeColor = ctxt.row, ctxt.col, ctxt.size, ctxt.rcrFn, ctxt.boardstate, ctxt.activeColor
+
+	for affectedRow, affectedCol in rcrFn(row, col, size):
+		affectedTile = boardstate[affectedRow][affectedCol]
+		if 'torus' in affectedTile:
+			torus = affectedTile['torus']
+			if torus['color'] != activeColor:
+				torus['mods'].append("Inhibit")
+
 def twoX(ctxt: PowerContext):
 	""" get list of powers for this torus. Double the counts. """
 	torus = ctxt.tile['torus']

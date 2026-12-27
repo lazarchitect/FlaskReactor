@@ -5,6 +5,7 @@ from random import randint
 
 from tornado.websocket import WebSocketHandler
 
+from backend.services.quad.quadUtils import getTorusMod
 from src.backend.pgdb import getPgdb
 from src.backend.services.quad.Power import Power
 from src.backend.services.quad.invoker import invokePower
@@ -113,8 +114,10 @@ class QuadHandler(WebSocketHandler):
 
 		playerPowers = {game.player1: game.player1_powers,game.player2: game.player2_powers}.get(username)
 
-		# if target tile has an Orb, consume it
-		if 'orb' in targetTile:
+		movingTorusNotInhibited = getTorusMod("Inhibit", sourceTile['torus']['mods']) is None
+
+		# if target tile has an Orb, consume it, provided Inhibit mod is not present
+		if 'orb' in targetTile and movingTorusNotInhibited:
 			del targetTile['orb']
 			# Create a new power randomly, assign it to the Torus's list of powers.
 			# Power specifics cannot be stored in the boardstate, should be sent to each player separately
