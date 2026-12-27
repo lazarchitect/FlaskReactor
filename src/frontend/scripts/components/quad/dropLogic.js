@@ -28,9 +28,13 @@ export function isValidMove(sourceTileData, targetTileData) {
 
     let manhattanDistance = Math.abs(sourceTileData.row - targetTileData.row) + Math.abs(sourceTileData.col - targetTileData.col);
     let targetTorusMods = targetTileData.torus?.mods;
+    let sourceTorusMods = sourceTileData.torus?.mods;
+
+    let isDiagonalDistance = manhattanDistance === 2 && sourceTileData.row !== targetTileData.row && sourceTileData.col !== targetTileData.col;
+    let hasMoveDiagonal = sourceTorusMods.includes("Move Diagonal");
 
     let targetIsAllyHotspot = targetTileData.mods.includes("Hotspot_" + sourceTileData.torus.color);
-    let isInvalidDistance = manhattanDistance !== 1; // normal moves are exactly 1 orthogonal tile only (exceptions are Move Diagonal, F2S, Centerpult?)
+    let isValidDistance = manhattanDistance === 1 || (hasMoveDiagonal && isDiagonalDistance); // normal moves are exactly 1 orthogonal tile only (exceptions are Move Diagonal, F2S, Centerpult?)
     let isJumpTooHigh = (targetTileData.elevation - sourceTileData.elevation) > 1; // jump up 1 tile but not more than that
     let isBlockedByAlly = ("torus" in targetTileData && targetTileData.torus.color === sourceTileData.torus.color); // Also you don't have Scavenger+
     let isTargetRuined = "torus" in targetTileData && targetTileData.mods.includes("Ruined"); // Acidic, Bombs/Smart Bombs
@@ -39,7 +43,7 @@ export function isValidMove(sourceTileData, targetTileData) {
 
     if (targetIsAllyHotspot && !isBlockedByAlly) return true;
 
-    return !isInvalidDistance && !isBlockedByAlly && !isJumpTooHigh && !isTargetRuined && !targetTorusIsJumpProof;
+    return isValidDistance && !isBlockedByAlly && !isJumpTooHigh && !isTargetRuined && !targetTorusIsJumpProof;
 }
 
 /** Quickly and responsively display a move locally before the round trip to the server updates the board.
