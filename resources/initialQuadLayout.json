@@ -1,374 +1,414 @@
 [
     [
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         }
     ],
     [
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         }
     ],
-    [{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3}],
-    [{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3}],
-    [{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3}],
-    [{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3},{"elevation": 3}],
+    [{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []}],
+    [{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []}],
+    [{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []}],
+    [{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []},{"elevation": 3, "mods": []}],
     [
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         }
     ],
     [
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         },
         {
-            "torus": { 
+            "torus": {
+                "name": "TBD",
                 "color": "TBD",
-                "powers": [],
-                "isParasiteHost": false,
-                "parasites": []
+                "hasPowers": false,
+                "mods": []
             },
-            "elevation": 3
+            "elevation": 3,
+            "mods": []
         }
     ]
 ]

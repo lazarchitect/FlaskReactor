@@ -1,5 +1,6 @@
 import React, {useState} from "react";
 import {isYourTurn} from "./quadSocket";
+import {TorusModContainer} from "./torusMods/TorusModContainer";
 
 const unpoweredColor = "#8e8e8e";
 
@@ -38,7 +39,7 @@ const allHalosFilter = (color) => {
 
 /// Components ///
 
-export function TorusSVG ({ color, isRadiating, isGhost, hasPowers }) {
+export function TorusSVG ({ color, isRadiating, isGhost, hasPowers, mods }) {
 
     let [isHovering, setIsHovering] = useState(false);
 
@@ -70,12 +71,14 @@ export function TorusSVG ({ color, isRadiating, isGhost, hasPowers }) {
                 <TorusCoreRadialGradient id="torusCoreGradient2Radial" color={payload.game.player2_color} />
             </defs>
 
-            <circle className='torusSVGBody' fill={bodyFill}/>
+            <circle className='torusSVGBody torusSVGBodyBase' fill={bodyFill}/>
+
+            {mods.length > 0 && <TorusModContainer mods={mods}/>}
+
             {/*<line x1="50" y1="5" x2="50" y2="88" stroke="black" strokeWidth="4" />*/}
             {/*<line x1="5" y1="47" x2="88" y2="47" stroke="black" strokeWidth="4" />*/}
             <path className='torusSVGPath torusSVGPathTop' />
             <path className='torusSVGPath torusSVGPathBottom' />
-            {/*Copilot says consider using an SVG <filter> element with feGaussianBlur + feOffset + feMerge, can improve performance*/}
             <circle className="torusSVGCore" fill={colorGradientVal} style={coreStyle} />
         </svg>
     );

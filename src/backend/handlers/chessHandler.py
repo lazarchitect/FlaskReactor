@@ -110,7 +110,6 @@ class ChessHandler(AbstractWebSocketHandler):
             "whiteInCheck": whiteInCheck,
             "blackInCheck": blackInCheck,
             "winner": game.winner,
-            # "loser": game.white_player if game.black_player == game.winner # TODO we need to supply this or figure it out client side
             "gameDetails": {
                 "activePlayer": game.active_player, "otherPlayer": otherPlayer,
                 "whitekingmoved": whiteKingMoved, "blackkingmoved": blackKingMoved,
@@ -208,7 +207,7 @@ class ChessHandler(AbstractWebSocketHandler):
                 "gameEnded": True,
                 "mate": mate,
                 "winner": winner,
-                "loser": loser
+                "loser": loser # unused
             }
 
             self.updateAll(gameId, messageToSubscribers)
@@ -254,7 +253,7 @@ class ChessHandler(AbstractWebSocketHandler):
             "gameEnded": True,
             "mate": "Checkmate",
             "winner": winner,
-            "loser": resigner
+            "loser": resigner # unused
         }
 
         self.updateAll(gameId, messageToSubscribers)

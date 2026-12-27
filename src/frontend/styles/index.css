@@ -93,13 +93,9 @@ header {
 
 
 #headerUserText {
-    padding-inline: 5%;
-    font-size: large;
-}
-
-#logout {
-    padding: 20%;
-    display: inline;
+    display: flex;
+    gap: 10px;
+    padding-left: 20px;
 }
 
 main {
@@ -389,15 +385,29 @@ main.chess {
     position: relative;
 }
 
-.quadTileSurface {
+.quadTileTop {
     position: absolute;
-    background-image: url('../images/quadradius/tile_1.svg'); /* path is relative to this CSS file */
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
-    height: 99%;
-    width: 99%;
+    height: 100%;
+    width: 100%;
+}
+
+.quadTileSurface {
+    background-image: url('../images/quadradius/tile_1.svg'); /* path is relative to this CSS file */
     border: 1px rgb(0 0 0 / 0.44) solid;
+}
+
+.quadTileRuined {
+    background-image: url('../images/quadradius/tile_ruined.svg'); /* path is relative to this CSS file */
+ }
+
+.quadTileBankruptRod {
+    x: 5px;
+    width: 90px;
+    height: 3px;
+    rx: 5px;
 }
 
 .quadTileBlock {
@@ -411,8 +421,6 @@ main.chess {
 
 .orbSVG {
     position: absolute;
-    --stop1: white;
-    --stop2: black;
 }
 
 .orbSVGCore {
@@ -454,13 +462,17 @@ main.chess {
     border-radius: 50%;
 }
 
+/* Applied to elements that care about occupying a torus, like mods or the base color */
 .torusSVGBody {
-    filter: drop-shadow(3px 5px 2px rgba(0, 0, 0, 0.4));
-    cx: 47%;
-    cy: 47%;
-    r: 41.5%;
-    stroke: black;
+    cx: 48%;
+    cy: 48%;
+    r: 41%;
+}
+
+.torusSVGBodyBase {
     transition: fill 1s cubic-bezier(0.24, 0, 0.85, 0.1);
+    filter: drop-shadow(3px 5px 2px rgba(0, 0, 0, 0.4));
+    stroke: #1e1e49;
 }
 
 .torusSVGCore {
@@ -486,6 +498,10 @@ main.chess {
 .torusPop {
     fill: white;
     transition: fill 0s;
+}
+
+.torusSVGJumpProof {
+    fill: rgb(135 135 135 / 0.5);
 }
 
 .powerModal {

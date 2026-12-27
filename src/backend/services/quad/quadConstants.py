@@ -1,0 +1,3 @@
+
+TOTAL_ROWS = 8
+TOTAL_COLS = 10

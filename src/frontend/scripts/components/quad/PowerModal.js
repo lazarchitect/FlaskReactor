@@ -6,6 +6,8 @@ export function PowerModal({powers, tileData}) {
     if (powers === undefined) return null;
 
     function handleClick(power) {
+        // TODO operates unusually for Multiply
+        // TODO we should check if the Torus or Tile already has the mod being requested and deny it here? Or let the server handle it? Do we want it broadcast when this happens?
         sendPowerActivation({row: tileData.row, col: tileData.col}, power);
     }
 

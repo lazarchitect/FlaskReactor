@@ -17,10 +17,10 @@ export function sendMoveUpdate(sourceCoords, targetCoords){
     socket.sendUpdate(message);
 }
 
-// powerName is like "Orbic Rehash" or "Acidic Column", server will take it from there.
+// powerName is like "Orbic Rehash" or "Acidic:Column", server will take it from there.
 export function sendPowerActivation(torusCoords, powerName){
     const message = {
-        "request": "activate",
+        "request": "invoke",
         "power": powerName,
         "coords": torusCoords
     }
@@ -47,8 +47,18 @@ export function quadSocketConnect(setBoardstate, setLegendState) {
                 }));
                 yourTurn = payload.username === data.active_player;
             }
-            if (data.command === "grantPower") {
+            if (data.command === "invokePower") {
                 setBoardstate(data.newBoardstate);
+                console.log(data);
+                // invocations can impact more than just the boardstate
+                if (data.legendUpdate) {
+                    setLegendState((curr) => ({
+                    ...curr,
+                    playerPowers: data.newLegendState.playerPowers, // TODO untested
+                    player1_count: data.newLegendState.player1_count,
+                    player2_count: data.newLegendState.player2_count
+                }));
+                }
             }
 
             if (data.command === "updatePowers") {

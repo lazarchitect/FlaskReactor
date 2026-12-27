@@ -1,7 +1,10 @@
 import React from 'react';
 
 export function Legend({legendState}) {
+    let yourColor = payload.username === payload.game.player1 ? payload.game.player1_color : payload.game.player2_color;
     return <div id="legend">
+        Your squadron: {yourColor.toUpperCase()}<br/>
+        <hr/>
         {payload.game.player1}: {legendState.player1_count}<br/>
         {payload.game.player2}: {legendState.player2_count}<br/>
         Turn number: {legendState.turn_number}<br/>

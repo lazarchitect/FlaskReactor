@@ -20,7 +20,7 @@ export function TorusDragLayer () {
 
 	return (
 		<div style={dragStyles} className='torusDragLayer'>
-			<TorusSVG color={torus.color} isRadiating={true} hasPowers={torus.hasPowers}/>
+			<TorusSVG color={torus.color} isRadiating={true} hasPowers={torus.hasPowers} mods={torus.mods}/>
 		</div>
 	);
 }

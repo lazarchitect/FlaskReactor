@@ -27,11 +27,23 @@ export function useTorusDrop(targetTileData){
 export function isValidMove(sourceTileData, targetTileData) {
 
     let manhattanDistance = Math.abs(sourceTileData.row - targetTileData.row) + Math.abs(sourceTileData.col - targetTileData.col);
-    let isInvalidDistance = manhattanDistance !== 1; // normal moves are exactly 1 orthogonal tile only (exceptions are Move Diagonal, F2S, Centerpult?)
-    let isJumpTooHigh = (targetTileData.elevation - sourceTileData.elevation) > 1; // jump up 1 tile but not more than that
-    let allyAtTarget = ("torus" in targetTileData && targetTileData.torus.color === sourceTileData.torus.color);
+    let targetTorusMods = targetTileData.torus?.mods;
+    let sourceTorusMods = sourceTileData.torus?.mods;
 
-    return !isInvalidDistance && !allyAtTarget && !isJumpTooHigh;
+    let isDiagonalDistance = manhattanDistance === 2 && sourceTileData.row !== targetTileData.row && sourceTileData.col !== targetTileData.col;
+    let hasMoveDiagonal = sourceTorusMods.includes("Move Diagonal");
+
+    let targetIsAllyHotspot = targetTileData.mods.includes("Hotspot_" + sourceTileData.torus.color);
+    let isValidDistance = manhattanDistance === 1 || (hasMoveDiagonal && isDiagonalDistance); // normal moves are exactly 1 orthogonal tile only (exceptions are Move Diagonal, F2S, Centerpult?)
+    let isJumpTooHigh = (targetTileData.elevation - sourceTileData.elevation) > 1; // jump up 1 tile but not more than that
+    let isBlockedByAlly = ("torus" in targetTileData && targetTileData.torus.color === sourceTileData.torus.color); // Also you don't have Scavenger+
+    let isTargetRuined = "torus" in targetTileData && targetTileData.mods.includes("Ruined"); // Acidic, Bombs/Smart Bombs
+    let targetTorusIsJumpProof = "torus" in targetTileData && targetTorusMods.includes("Jump Proof");
+    // other checks will consider if a bunker is present or if the moving torus has Climb Tile, Move Diagonal, F2S, etc
+
+    if (targetIsAllyHotspot && !isBlockedByAlly) return true;
+
+    return isValidDistance && !isBlockedByAlly && !isJumpTooHigh && !isTargetRuined && !targetTorusIsJumpProof;
 }
 
 /** Quickly and responsively display a move locally before the round trip to the server updates the board.

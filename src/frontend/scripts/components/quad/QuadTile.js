@@ -2,6 +2,7 @@ import React from "react";
 import {Torus, TorusHoverGhost} from "./Torus";
 import {isValidMove, useTorusDrop} from "./dropLogic";
 import {Orb} from "./Orb";
+import {TileModContainer} from "./tileMods/TileModContainer";
 
 export const TILE_THICKNESS = 8;
 
@@ -23,10 +24,14 @@ export function QuadTile ({ tileData }) {
     const surfaceColor = `rgba(${brightness}, ${brightness}, ${brightness}, 1)`;
     let tileStyle = {right: elevationShift, bottom: elevationShift, zIndex: elevationZ};
 
+    let mods = tileData.mods;
+    let hasMods = mods.length > 0;
+
     return <div id={tileId} className="quadTile" ref={dropRef} style={tileStyle}>
 
         <div className="quadTileBlock"/>
-        <div className="quadTileSurface" style={{backgroundColor: surfaceColor}}/>
+        <div className="quadTileTop quadTileSurface" style={{backgroundColor: surfaceColor}}/>
+        { hasMods && <TileModContainer mods={mods} /> }
 
         { hasOrb && <Orb /> }
         { hasHoverGhost && <TorusHoverGhost torusData={sourceTileData.torus} /> }
