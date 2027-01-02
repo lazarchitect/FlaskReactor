@@ -58,7 +58,7 @@ export function TorusSVG ({ color, isRadiating, isGhost, hasPowers, mods }) {
     let bodyFill = hasPowers? poweredColors[color] : unpoweredColor;
 
     return (
-        <svg viewBox='0 0 100 100' className='torusSVG' style={isGhost ? {opacity: "50%"} : {}}
+        <svg viewBox='0 0 100 100' style={isGhost ? {opacity: "50%"} : {}}
         onMouseEnter={() => setIsHovering(true)} onMouseLeave={() => setIsHovering(false)}
         version="1.1" xmlns="http://www.w3.org/2000/svg">
 

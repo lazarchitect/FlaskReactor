@@ -457,10 +457,9 @@ main.chess {
     top: 0;
 }
 
-.torusSVG {
-    position: absolute;
-    border-radius: 50%;
-}
+/*.torusSVG {*/
+/*    position: absolute;*/
+/*}*/
 
 /* Applied to elements that care about occupying a torus, like mods or the base color */
 .torusSVGBody {
