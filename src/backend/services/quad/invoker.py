@@ -31,8 +31,8 @@ def invokePower(power, coords, game):
 	""" Given a power, triggers the function for that power, modifying boardstate, power lists, etc.
 	Some powers have info to pass to UI, but most logic is performed on in-memory data structures. """
 
-	### FIXME DEBUG LINES, DO NOT MERGE TO MAIN
-	#power.name = "Jump Proof"#choice(["Raise Tile", "Lower Tile", "Moat", "Plateau", "Wall", "Trench"])
+	### FIXME DEBUG LINES, REMOVE WHEN QUADRADIUS IS DONE
+	#power.name = "Move Diagonal"#choice(["Raise Tile", "Lower Tile", "Moat", "Plateau", "Wall", "Trench"])
 	#power.rcr = "Row" #choice(["Row", "Column", "Radial"])
 	print(power.name, power.rcr)
 
